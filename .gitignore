@@ -1,4 +1,16 @@
 node_modules/
 .env
+.env.test
+
+# Logs generados por Winston (no se suben, se regeneran en runtime)
+logs/*.log
+
+# Archivos subidos localmente (no se suben, la carpeta debe quedar saneada)
+uploads/*
+!uploads/.gitkeep
+
+# Coverage y temporales
+coverage/
 *.log
 .DS_Store
+*.tmp

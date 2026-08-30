@@ -1,25 +1,25 @@
 /**
  * src/server.js
- *
- * Punto de entrada real de la aplicación. Importar config primero
- * garantiza que, si falta una variable crítica, el proceso falle acá
- * mismo, antes de intentar conectar a Mongo o abrir el puerto.
+ * Punto de entrada real. Importar config primero garantiza que, si
+ * falta una variable crítica, el proceso falle acá antes de conectar
+ * a Mongo o abrir el puerto.
  */
 
-const config = require('./config'); // valida el entorno al importarse
+const config = require('./config');
 const mongoose = require('mongoose');
 const app = require('./app');
+const logger = require('./logger');
 
 async function start() {
   try {
     await mongoose.connect(config.mongodbUri);
-    console.log('[db] Conectado a MongoDB');
+    logger.info('Conectado a MongoDB');
 
     app.listen(config.port, () => {
-      console.log(`[server] ShipNow API corriendo en el puerto ${config.port} (${config.env})`);
+      logger.info(`ShipNow API corriendo en el puerto ${config.port} (${config.env})`);
     });
   } catch (err) {
-    console.error('[server] No se pudo iniciar la aplicación:', err.message);
+    logger.error('No se pudo iniciar la aplicación', { message: err.message });
     process.exit(1);
   }
 }

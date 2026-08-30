@@ -1,0 +1,47 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: shipnow-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: shipnow
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shipnow-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      # El hostname "mongo" resuelve al servicio de arriba, dentro de
+      # la red interna que Docker Compose crea automáticamente.
+      MONGODB_URI: mongodb://mongo:27017/shipnow
+      JWT_SECRET: ${JWT_SECRET:-cambiar_este_valor_por_uno_seguro}
+      JWT_EXPIRES_IN: 1d
+      MAX_FILE_SIZE_BYTES: 5242880
+    volumes:
+      # Persisten fuera del contenedor: uploads y logs sobreviven a un
+      # rebuild/restart de la imagen.
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    depends_on:
+      mongo:
+        # La API no arranca hasta que Mongo pase su healthcheck.
+        condition: service_healthy
+
+volumes:
+  mongo-data:

@@ -1,21 +1,31 @@
 {
   "name": "shipnow-api",
-  "version": "1.0.0",
-  "description": "API base de ShipNow - arquitectura por capas (Controller / Service / Repository)",
+  "version": "2.0.0",
+  "description": "ShipNow API - arquitectura por capas, mocks, logging, swagger, testing, uploads y Docker",
   "main": "src/server.js",
   "type": "commonjs",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "test": "cross-env NODE_ENV=test mocha --require tests/rootHooks.js \"tests/**/*.test.js\" --timeout 20000 --exit"
   },
   "dependencies": {
+    "@faker-js/faker": "^8.4.1",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
-    "mongoose": "^8.5.0"
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.0",
+    "multer": "^2.0.1",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.13.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.4"
+    "chai": "^4.4.1",
+    "cross-env": "^7.0.3",
+    "mocha": "^10.6.0",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.0.0"
   }
 }
